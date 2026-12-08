@@ -7,6 +7,10 @@ tags: ["Mind", "VDI", "Cybersecurity", "SPOF", "Security Architecture", "Supply 
 categories: ["Security Research", "Security Architecture"]
 description: "Five structural VDI risks: security-model gaps, extended uptime, additional attack surfaces, centralized privilege and supply-chain blind spots, with 75 evidence-based security checks for vendors and operators."
 translationKey: "2026-12-08-why-attackers-target-vdi"
+image: "/images/post/vdi-threat-model.webp"
+cover:
+  image: "/images/post/vdi-threat-model.webp"
+  alt: "VDI Threat Model — architecture, trust boundaries and primary threats"
 ---
 
 Virtual Desktop Infrastructure (VDI) is deployed to isolate work environments, yet it introduces additional attack surfaces and concentrates administrative authority across enterprise security domains. Assessing VDI requires more than checking component vulnerabilities: it requires validating trust boundaries and the potential blast radius of compromise.
@@ -108,6 +112,10 @@ Approach the assessment in three layers:
 M = Mandatory, I = Important. Adapt requirements to the deployment, but never treat an untested requirement as a pass. Record Pass / Fail / Not Tested / N/A, evidence locations, product versions and environments, owners and remediation dates. N/A requires documented justification and approval. Unmet mandatory requirements should be resolved or explicitly accepted as residual risk before operational acceptance.
 
 ### Logical threat model
+
+![VDI Threat Model — architecture, trust boundaries and primary threats](/images/post/vdi-threat-model.webp)
+
+*Vendor-neutral VDI threat model. Red arrows indicate potential threat directions, blue arrows indicate control flows, and dashed borders indicate trust boundaries. This is a conceptual model, not a product-specific physical topology; use the table below for the precise origin and destination of each threat.*
 
 This diagram shows conceptual relationships, not a particular product's actual topology. Management control and data transport paths vary by implementation; compare them with actual DFDs.
 

@@ -7,6 +7,10 @@ tags: ["Mind", "VDI", "Cybersecurity", "SPOF", "Security Architecture", "Supply 
 categories: ["보안 연구", "보안 아키텍처"]
 description: "VDI의 장시간 가동, 추가 공격 표면, 정책 강제, 중앙 관리 권한 집중 및 공급망 위험을 분석하고 제조사·운영 환경을 위한 75개 증거 기반 보안 검수 기준을 제시합니다."
 translationKey: "2026-12-08-why-attackers-target-vdi"
+image: "/images/post/vdi-threat-model.webp"
+cover:
+  image: "/images/post/vdi-threat-model.webp"
+  alt: "VDI Threat Model — 아키텍처, 신뢰경계 및 주요 위협 방향"
 ---
 
 VDI는 업무 환경을 격리하기 위해 도입하지만, 동시에 새로운 공격 표면을 만들고 기업의 여러 보안 영역에 대한 관리 권한을 집중시키는 시스템입니다. VDI의 보안성을 평가하려면 구성요소의 취약점뿐 아니라 신뢰경계와 침해 시 파급 범위까지 검증해야 합니다.
@@ -108,6 +112,10 @@ SBOM(Software Bill of Materials)과 SCA(Software Composition Analysis)는 필요
 M = Mandatory(필수), I = Important(중요). 실제 환경에 맞춰 적용하되, 미검증 항목은 Pass로 간주하지 않습니다. 결과는 Pass / Fail / Not Tested / N/A로 관리하고, 증빙 위치, 적용 제품·버전·환경, 책임자와 조치기한을 함께 기록합니다. N/A는 사유와 승인 근거가 필요합니다. 원칙적으로 미충족 필수 항목은 운영 검수 완료 전에 해결하거나 명시적인 잔여위험 승인을 받아야 합니다.
 
 ### 논리적 위협 모델
+
+![VDI Threat Model — 아키텍처, 신뢰경계 및 주요 위협 방향](/images/post/vdi-threat-model.webp)
+
+*벤더 독립적인 VDI 위협 모델. 빨간색은 잠재 위협 방향, 파란색은 관리·제어 흐름, 점선은 신뢰경계입니다. 실제 제품의 물리적 토폴로지가 아닌 개념도이며, 각 위협의 정확한 출발점과 도착점은 아래 표를 기준으로 해석해야 합니다.*
 
 아래 그림은 특정 제품의 실제 구성이 아니라 논리적인 관계를 나타냅니다. 관리 제어 경로와 데이터 전송 경로는 구현에 따라 달라지므로 실제 DFD와 대조해야 합니다.
 
