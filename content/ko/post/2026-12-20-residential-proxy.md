@@ -2,7 +2,7 @@
 title: "가정용 프록시의 공급 구조와 기업망 관측 해석"
 date: 2026-12-20
 author: "이형관"
-draft: true
+draft: false
 featured: false
 categories: ["보안 연구", "네트워크 보안"]
 tags: ["Residential Proxy", "Proxyware", "Spur", "Kimwolf", "Layer3 Intel", "위협 인텔리전스", "보안관제"]
