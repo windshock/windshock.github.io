@@ -2,7 +2,7 @@
 title: "가정용 프록시를 차단했다. 다음에 막히는 사람은 누굴까?"
 date: 2026-12-23
 author: "이형관"
-draft: true
+draft: false
 featured: false
 categories: ["보안 연구", "네트워크 보안"]
 tags: ["Residential Proxy", "보안관제", "봇 탐지", "오탐", "JA4"]
