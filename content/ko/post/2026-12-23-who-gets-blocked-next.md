@@ -6,7 +6,7 @@ draft: true
 featured: false
 categories: ["보안 연구", "네트워크 보안"]
 tags: ["Residential Proxy", "보안관제", "봇 탐지", "오탐", "JA4"]
-description: "가정용 프록시 IP를 차단한 뒤 정상 고객까지 막혔다. 다섯 단계의 대응 기록을 해외 운영자들의 경험과 비교하며, IP 차단 기간과 링크 미리보기 요청의 허용 범위를 다시 생각해 본다."
+description: "가정용 프록시 IP를 차단한 뒤 정상 고객까지 막혔다. 다섯 단계의 대응 기록을 해외 운영자들의 경험과 비교하며, 제3자 URL 대리 요청 서비스 일곱 종류를 실제 화면으로 살펴본다."
 translationKey: "2026-12-23-who-gets-blocked-next"
 ---
 
@@ -46,6 +46,88 @@ translationKey: "2026-12-23-who-gets-blocked-next"
 
 앞의 조치와 뒤의 요청이 시간순으로 잘 맞아떨어지면 한 사람이 방어 정책을 하나씩 피해 가는 이야기로 쓰고 싶어진다. 하지만 그 사이에 무관한 사람이 정상적으로 링크를 확인했을 수도 있다. 이번에 찾아본 해외 글에서도 같은 사람이 여러 외부 점검 서비스를 차례로 바꿔 썼다고 확인한 사례까지는 찾지 못했다.
 
+## 내 사이트 주소를 다른 곳에 붙여 넣었을 뿐인데
+
+가령 내가 쓴 글이 해외에서 잘 열리는지 확인하고, HTML 문법을 검사하고, 속도를 재 본 다음 동료에게 메신저로 공유했다고 하자. 나는 브라우저에서 글을 한 번 열었다. 내 서버에는 몇 명이 다녀간 것으로 보일까?
+
+이런 일을 해 주는 도구들을 부록에서는 **제3자 URL 대리 요청 서비스(Third-party URL Fetcher)**라고 묶었다. 사용자가 주소를 건네면 외부 서비스가 그 주소에서 필요한 정보를 가져오는 기능을 가리킨다. 그 기능을 악용해 대상 서버에 대신 요청을 보내게 하는 경우를 이 글에서는 ‘중계 악용’이라고 부른다.
+
+가정용 프록시와도 차이가 있다. 메신저에 주소를 붙여 넣은 사람은 미리보기 봇이 언제 무엇을 가져갈지 일일이 정하지 않는다. 심지어 그 사람은 요청이 발생한 줄도 모를 수 있다.
+
+아래 일곱 가지는 **기능을 비교하기 위한 공개 사례**다. 이번 사건에서 일곱 종류가 모두 관측됐다는 뜻은 아니다. 화면은 각 서비스의 공개 문서와 사용 안내서에서 가져와 크기와 파일 형식만 조정했다.
+
+### 1. 네트워크 측정 — 다른 지역에서도 열릴까?
+
+![Globalping의 HTTP 측정 지점 지도와 지점별 응답 결과](/images/post/who-gets-blocked-next/globalping.webp)
+
+*그림 1. [Globalping 공식 블로그의 HTTP 측정 화면](https://blog.globalping.io/get-performance-metrics-website-or-app/)*
+
+Globalping이나 Check-Host에서 HTTP 상태를 확인하는 상황이다. 위 지도에서 점은 방문자의 위치일까? 측정을 수행한 장비의 위치다. 화면 앞에 앉아 있는 사람은 한 명이어도 여러 지점이 같은 페이지를 확인할 수 있다.
+
+여기서 부록 D의 ‘국내’라는 단어가 걸렸다. 서버와 직접 통신한 장비가 국내에 있다는 추정과, 검사를 시작한 사람이 국내에 있다는 추정 사이에는 큰 차이가 있다. 또 같은 측정 서비스라도 단순 ping 검사만으로는 웹 서버에 HTTP 접근 기록이 생기지 않는다.
+
+### 2. 웹 표준 검사 — 똑같은 HTML을 검사해도
+
+![W3C 검사기의 URI 검사, 파일 업로드, 직접 입력 탭 중 파일 업로드가 선택된 화면](/images/post/who-gets-blocked-next/w3c-validator.webp)
+
+*그림 2. [In Easy Steps의 HTML 검사 안내서 1쪽](https://ineasysteps.com/wp-content/uploads/2020/04/How-to-validate-a-HTML-document.pdf#page=1)*
+
+W3C Markup Validator 화면에서 제일 재미있는 부분은 위쪽의 탭 세 개다. 왼쪽은 주소를 알려 주고, 가운데는 파일을 올리고, 오른쪽은 소스를 직접 붙여 넣는다. 그림에서 선택한 건 가운데다.
+
+주소를 넘기면 검사기가 원문을 가져와야 한다. 파일이나 소스를 건네면 원문은 이미 검사기 손에 있다. 같은 사람이 같은 HTML의 오류를 확인해도 원본 서버에 요청이 남을 수도, 남지 않을 수도 있다. ‘검사기를 썼다’는 말만으로는 어떤 일이 일어났는지 알기 어렵다.
+
+### 3. SEO·속도 점검 — 보고서 한 장에 섞인 두 시간대
+
+![PageSpeed Insights의 실제 사용자 경험 지표와 성능 진단 점수](/images/post/who-gets-blocked-next/pagespeed-insights.webp)
+
+*그림 3. [Chrome 개발자 문서의 PageSpeed Insights 보고서](https://developer.chrome.com/docs/crux/guides/pagespeed-insights)*
+
+PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적표가 나오길 기다려 본 적이 있을 것이다. 페이지를 실제로 로드하는 테스트에서는 HTML에 딸린 스크립트와 이미지 요청까지 한꺼번에 생길 수 있다.
+
+그런데 [PageSpeed Insights의 설명](https://developers.google.com/speed/docs/insights/v5/about)을 읽어 보면 위 보고서에는 두 시간대가 섞여 있다. 위쪽은 실제 사용자들이 그동안 겪은 성능을 집계한 값이고, 아래쪽은 Lighthouse가 시험 환경에서 페이지를 열어 진단한 결과다. 지금 내 로그와 대조할 때는 이 둘을 구분해야 한다.
+
+### 4. 링크 미리보기 — 동료가 아직 메시지도 안 읽었는데
+
+![Slack 대화창에서 공유한 링크 아래에 미리보기 카드가 붙은 모습](/images/post/who-gets-blocked-next/slack-unfurl.webp)
+
+*그림 4. [Slack 개발자 문서의 링크 미리보기 예시](https://docs.slack.dev/messaging/unfurling-links-in-messages/)*
+
+카카오톡이나 Slack에서 주소 아래 붙는 작은 카드다. Slack 문서에 따르면 기본 미리보기는 Slack이 링크를 방문해 만든다. 연결된 앱이 직접 카드 내용을 제공하는 방식도 있다.
+
+상담원이 고객에게 안내 링크를 보냈다. 몇 초 뒤 서버에 조회 한 건이 찍혔다. 이걸 근거로 “고객님, 방금 열어 보셨잖아요”라고 말할 수 있을까? 내가 관제 화면에서 보는 ‘최초 조회 시각’과 고객이 기억하는 ‘처음 눌러 본 시각’은 둘 다 정확하면서 서로 다를 수 있다.
+
+### 5. 스크린샷·아카이브 — 지금 저장하는 것과 나중에 보는 것
+
+![Wayback Machine 확장 프로그램 메뉴에서 Save Page Now를 표시한 화면](/images/post/who-gets-blocked-next/wayback.webp)
+
+*그림 5. [Internet Archive 도움말의 페이지 저장 예시](https://help.archive.org/help/save-pages-in-the-wayback-machine/)*
+
+웹 스크린샷 도구는 페이지를 열어 화면을 이미지로 남긴다. Internet Archive의 Wayback Machine은 나중에 다시 볼 수 있도록 페이지를 보관한다. 그림의 ‘Save Page Now’는 현재 페이지를 저장해 달라는 요청이다.
+
+오늘 원본을 수집하고 내일 열 명이 보관본을 읽었다고 하자. 보관된 내용만으로 화면이 완성됐다면 내 서버에 내일 열 건이 더 찍힐 이유가 없다. 반대로 저장되지 않은 리소스를 원본에서 불러오면 일부 요청만 보일 수 있다. 원본 서버가 센 횟수와 실제 독자 수가 어긋나는 또 다른 경우다.
+
+### 6. 보안 검사 — 조사하던 사람이 로그에 흔적을 더한다
+
+![VirusTotal URL 보고서에서 검사 대상과 판정 수, 분석 시각을 표시한 예시](/images/post/who-gets-blocked-next/virustotal.webp)
+
+*그림 6. [VirusTotal 공식 문서의 예시 보고서](https://docs.virustotal.com/docs/results-reports)*
+
+의심스러운 주소를 발견하면 나도 평판부터 확인하고 싶어진다. 이때 VirusTotal에서 과거 분석 결과를 읽는 일과 새 검사를 의뢰하는 일은 구분해 기록할 만하다. [urlscan.io의 설명](https://docs.urlscan.io/about)에 따르면 새 스캔에서는 자동화된 브라우저가 사이트를 방문하고 통신 내역과 화면을 기록한다.
+
+오전 10시에 이상 요청을 발견하고 10시 5분에 분석가가 검사를 의뢰했다면, 그 직후 들어온 요청을 보고 곧바로 ‘공격 재개’라고 적기 어렵다. 분석가가 남긴 검사 시각 한 줄이 사건의 해석을 바꿀 수 있다. 고객별 고유 주소나 인증 정보가 담긴 링크는 공개 검사 서비스에 제출하지 않는 편이 안전하다.
+
+### 7. 웹사이트 번역·웹 프록시 — 번역할 문장을 보낼까, 주소를 보낼까?
+
+![Google 번역의 Websites 탭에 웹사이트 주소와 번역 언어가 지정된 화면](/images/post/who-gets-blocked-next/google-translate.webp)
+
+*그림 7. [Coral Reef Rescue Portal에 공개된 웹사이트 번역 안내서 1쪽](https://coralreefrescueportal.com/wp-content/uploads/2025/08/How-to-Translate-Website-1.pdf#page=1)*
+
+외국어 공지를 읽으려고 문단을 복사해 번역기에 붙여 넣었다. 이번에는 [웹사이트 번역](https://support.google.com/translate/answer/2534559?co=GENIE.Platform%3DDesktop&hl=en) 탭에 주소를 넣었다. 독자 입장에서는 둘 다 번역이다. 첫 번째 경우에는 번역기에 원문이 이미 있고 두 번째 경우에는 누군가 그 주소에서 원문을 가져와야 한다.
+
+웹 프록시가 원문을 대신 받아 전달하는 구조라면 서버에 보이는 접속 상대는 그 프록시다. 반면 브라우저가 이미 받은 페이지를 기기 안에서 번역한다면 추가로 원문을 요청할 필요가 없다. 부록에서 웹 번역을 ‘다음에 생길 수 있는 경우’로만 남긴 이유다.
+
+일곱 화면을 다시 보니 **주소를 건넨 사람, 서버에 접속한 프로그램, 결과를 읽은 사람**이 매번 조금씩 달랐다. 로그에는 그중 가운데가 가장 잘 보인다. 그런데 보고서를 쓰다 보면 자꾸 첫 번째 사람과 마지막 사람까지 봤다고 착각한다.
+
 ## IP를 하나씩 보면 보이지 않던 것
 
 [Reddit의 한 사이트 운영자](https://www.reddit.com/r/CloudFlare/comments/1s56e8a/how_to_block_traffic_from_us_isp_residential_ip/)는 미국 가정용 인터넷 사업자의 IP 대역을 수백 개 차단하고 나서 실제 방문자도 들어오지 못한다고 했다. 통신사 단위로 묶어 보라는 댓글이 달리자, 정상 방문자도 그 통신사를 쓴다고 답했다.
@@ -60,11 +142,9 @@ translationKey: "2026-12-23-who-gets-blocked-next"
 
 이 사례를 읽고 내 표에도 열을 하나 더 넣고 싶어졌다. **그래서 무엇이 줄었나?** 이 운영자에게는 서버가 같은 페이지를 다시 만드는 비용이었다. 내 경우에는 정상 고객이 이용하지 못하는 시간을 줄이면서 의심스러운 업무 요청을 얼마나 더 골라낼 수 있는지가 중요했다.
 
-## 미리보기 봇이 링크를 먼저 열었다면
+## 그럼 미리보기 봇에 어디까지 허용할까?
 
-누군가 메신저에 링크를 붙여 넣는다. 대화창에 제목과 썸네일이 뜬다. 상대방은 아직 메시지를 읽지도 않았다. 그런데 서버에는 이미 그 주소를 열어 본 기록이 남을 수 있다.
-
-여기서 ‘정상적인 봇인가?’라는 질문만으로는 정책을 정하기 어렵다. 같은 미리보기 도구라도 공개 글의 제목을 가져갈 때와 한 번만 열 수 있는 링크에 접근할 때는 결과가 다르다.
+앞서 본 메신저의 작은 카드로 돌아가 보자. ‘정상적인 봇인가?’라는 질문만으로는 정책을 정하기 어렵다. 같은 미리보기 도구라도 공개 글의 제목을 가져갈 때와 한 번만 열 수 있는 링크에 접근할 때는 결과가 다르다.
 
 오픈소스 프로젝트 [OneTimeSecret의 0.27.0 변경 기록](https://github.com/onetimesecret/onetimesecret/blob/main/CHANGELOG.rst)에는 이 문제가 구체적으로 남아 있다. 일부 읽기 경로에서는 본문 없이 응답 정보만 확인하는 `HEAD` 요청이 일회용 열람 기회를 소모하지 않도록 바꿨다. 다른 경로에서는 해당 메서드에 405를 반환하도록 했다.
 
