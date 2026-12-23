@@ -64,23 +64,43 @@ translationKey: "2026-12-23-who-gets-blocked-next"
 
 그림에서 ‘Target’은 확인할 대상이고 ‘Location’은 측정을 수행할 곳이다. 지금 선택된 검사는 ping이다. [Globalping의 HTTP 측정 예시](https://blog.globalping.io/get-performance-metrics-website-or-app/)를 보면 결과 지도에 점이 찍히는데, 그 점은 측정을 의뢰한 사람의 위치일까? 실제로는 측정 장비의 위치다. 화면 앞에 앉아 있는 사람은 한 명이어도 여러 지점이 같은 페이지를 확인할 수 있다.
 
-여기서 부록 D의 ‘국내’라는 단어가 걸렸다. 서버와 직접 통신한 장비가 국내에 있다는 추정과, 검사를 시작한 사람이 국내에 있다는 추정 사이에는 큰 차이가 있다. 또 같은 측정 서비스라도 단순 ping 검사만으로는 웹 서버에 HTTP 접근 기록이 생기지 않는다.
+![같은 주소 입력란 아래 HTTP, Ping, DNS 등이 나란히 놓인 Check-Host 화면](/images/post/who-gets-blocked-next/check-host.webp)
+
+*그림 2. [Check-Host](https://check-host.net/) · 모바일 화면 일부*
+
+Check-Host에서는 주소 입력란 하나 아래에 ‘HTTP’와 ‘Ping’이 나란히 있다. 사이트가 열리지 않아 두 버튼을 차례로 눌렀다고 해 보자. 웹 서버의 접근 로그에는 어느 쪽이 남을까? HTTP 검사가 웹 서버에 도달하면 요청이 기록될 수 있다. Ping은 HTTP 요청을 만들지 않으니 같은 로그에서 찾을 수 없다.
+
+여기서 부록 D의 ‘국내’라는 단어가 걸렸다. 서버와 직접 통신한 장비가 국내에 있다는 추정과, 검사를 시작한 사람이 국내에 있다는 추정 사이에는 큰 차이가 있다.
 
 ### 2. 웹 표준 검사 — 똑같은 HTML을 검사해도
 
-![Nu Html Checker에서 Check by 항목을 address로 선택한 URL 입력 화면](/images/post/who-gets-blocked-next/w3c-validator.webp)
+![URI 입력, 파일 업로드, 직접 입력 탭이 있는 KLDP 한국어 마크업 검증 화면](/images/post/who-gets-blocked-next/w3c-validator.webp)
 
-*그림 2. [Nu Html Checker 공식 배포판](https://validator.github.io/validator/) · 로컬 실행 화면 직접 캡처*
+*그림 3. [KLDP의 W3C Markup Validator 비공식 한국어 번역판](https://validator.kldp.org/) · 모바일 화면 일부*
 
-W3C Markup Validator나 Nu Html Checker를 쓸 때 관제 담당자가 눈여겨볼 부분은 입력 방식이다. 위 화면에서 ‘Check by’ 옆에 선택된 값은 ‘address’다. 같은 메뉴에서 파일을 올리거나 소스를 직접 입력하는 방식도 선택할 수 있다.
+그림에서 눈여겨볼 부분은 ‘URI 입력’, ‘파일 업로드’, ‘직접 입력’ 세 탭이다. 지금은 ‘URI 입력’이 선택돼 있다. 이 한국어판은 KLDP가 별도로 운영한다. 같은 검사기 이름이 보이더라도 [W3C 공식 사이트](https://validator.w3.org/)에서 요청을 보냈다고 단정할 수 없는 이유다.
 
 주소를 넘기면 검사기가 원문을 가져와야 한다. 파일이나 소스를 건네면 원문은 이미 검사기 손에 있다. 같은 사람이 같은 HTML의 오류를 확인해도 원본 서버에 요청이 남을 수도, 남지 않을 수도 있다. ‘검사기를 썼다’는 말만으로는 어떤 일이 일어났는지 알기 어렵다.
 
-### 3. SEO·속도 점검 — 보고서 한 장에 섞인 두 시간대
+### 3. SEO·속도 점검 — 진단은 한 번인데 요청은 몇 건일까?
+
+![SEO Check의 주소 입력란과 robots.txt, sitemap.xml, Open Graph 등 진단 항목](/images/post/who-gets-blocked-next/seocheck.webp)
+
+*그림 4. [SEO Check](https://seocheck.co.kr/) · 모바일 화면 일부*
+
+SEO Check 화면에서 ‘무료 진단 시작’ 버튼 아래를 보면 서로 성격이 다른 항목이 섞여 있다. 제목과 Open Graph 태그는 첫 페이지 HTML에서 읽을 수 있다. 반면 robots.txt와 sitemap.xml은 별도 파일이다. 진단 도구가 이 파일까지 가져온다면 주소를 한 번 입력해도 서버에는 여러 경로가 남는다.
+
+![서버 응답을 다섯 번 측정하고 첫 화면 파일과 사이트맵을 내려받는다고 설명한 SiteSpeed 화면](/images/post/who-gets-blocked-next/eond-sitespeed.webp)
+
+*그림 5. [EOND SiteSpeed](https://sitespeed.eond.com/) · 모바일 화면 일부*
+
+SiteSpeed는 측정 횟수까지 적어 뒀다. 서버 응답을 다섯 번 재고 첫 화면 파일과 사이트맵도 실제로 내려받는다고 한다. 그러면 비슷한 시각에 같은 주소로 요청이 다섯 번 들어온 걸 보고 누군가 ‘측정 시작’을 다섯 번 눌렀다고 말할 수 있을까?
+
+여기서 다섯 번은 서비스가 설명하는 **측정 횟수**다. 내 서버의 로그에 정확히 다섯 줄이 찍힌다는 보장은 없다. 캐시에서 응답이 끝날 수도 있고, 리다이렉트가 생겨 요청이 더 늘 수도 있다.
 
 ![PageSpeed Insights의 웹페이지 URL 입력란과 분석 버튼](/images/post/who-gets-blocked-next/pagespeed-insights.webp)
 
-*그림 3. [Google PageSpeed Insights](https://pagespeed.web.dev/) · 직접 캡처*
+*그림 6. [Google PageSpeed Insights](https://pagespeed.web.dev/) · 직접 캡처*
 
 PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적표가 나오길 기다려 본 적이 있을 것이다. 페이지를 실제로 로드하는 테스트에서는 HTML에 딸린 스크립트와 이미지 요청까지 한꺼번에 생길 수 있다.
 
@@ -90,7 +110,7 @@ PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적�
 
 ![Slack이 링크 미리보기에 필요한 정보를 가져오는 과정을 설명한 Slack Robots 문서](/images/post/who-gets-blocked-next/slack-unfurl.webp)
 
-*그림 4. [Slack Robots의 링크 미리보기 설명](https://api.slack.com/robots) · 직접 캡처*
+*그림 7. [Slack Robots의 링크 미리보기 설명](https://api.slack.com/robots) · 직접 캡처*
 
 카카오톡이나 Slack에서 주소 아래 붙는 작은 카드는 어떻게 만들어질까? 위 설명에 따르면 Slack의 미리보기 봇은 페이지에서 제목과 이미지 같은 정보를 찾는 데 필요한 부분만 가져오려고 한다. [Slack 개발자 문서](https://docs.slack.dev/messaging/unfurling-links-in-messages/)를 보면 이게 기본 동작이다. 연결된 앱이 직접 카드 내용을 제공하는 방식도 있다.
 
@@ -100,7 +120,7 @@ PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적�
 
 ![Wayback Machine의 Save Page Now 주소 입력란과 저장 버튼](/images/post/who-gets-blocked-next/wayback.webp)
 
-*그림 5. [Internet Archive의 Save Page Now](https://web.archive.org/save/) · 직접 캡처*
+*그림 8. [Internet Archive의 Save Page Now](https://web.archive.org/save/) · 직접 캡처*
 
 웹 스크린샷 도구는 페이지를 열어 화면을 이미지로 남긴다. Internet Archive의 Wayback Machine은 나중에 다시 볼 수 있도록 페이지를 보관한다. 그림의 ‘Save Page Now’는 현재 페이지를 저장해 달라는 요청이다.
 
@@ -110,7 +130,7 @@ PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적�
 
 ![VirusTotal URL 탭의 주소 검색 및 검사 입력란](/images/post/who-gets-blocked-next/virustotal.webp)
 
-*그림 6. [VirusTotal URL 검사](https://www.virustotal.com/gui/home/url) · 직접 캡처*
+*그림 9. [VirusTotal URL 검사](https://www.virustotal.com/gui/home/url) · 직접 캡처*
 
 의심스러운 주소를 발견하면 나도 평판부터 확인하고 싶어진다. 그림의 입력란 아래에도 검색과 검사 두 가지가 적혀 있다. VirusTotal에서 [과거 분석 결과](https://docs.virustotal.com/docs/results-reports)를 읽는 일과 새 검사를 의뢰하는 일은 구분해 기록할 만하다. [urlscan.io의 설명](https://docs.urlscan.io/about)에 따르면 새 스캔에서는 자동화된 브라우저가 사이트를 방문하고 통신 내역과 화면을 기록한다.
 
@@ -120,7 +140,7 @@ PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적�
 
 ![Google 번역 도움말의 웹사이트 번역 절차와 지역별 지원 안내](/images/post/who-gets-blocked-next/google-translate.webp)
 
-*그림 7. [Google 번역 고객센터의 웹사이트 번역 안내](https://support.google.com/translate/answer/2534559?co=GENIE.Platform%3DDesktop&hl=en) · 직접 캡처*
+*그림 10. [Google 번역 고객센터의 웹사이트 번역 안내](https://support.google.com/translate/answer/2534559?co=GENIE.Platform%3DDesktop&hl=en) · 직접 캡처*
 
 외국어 공지를 읽으려고 문단을 복사해 번역기에 붙여 넣었다. 이번에는 그림 속 도움말처럼 웹사이트 번역에 주소를 넣었다고 하자. Google은 이 기능을 일부 지역에서만 지원한다고 안내한다. 독자 입장에서는 둘 다 번역이다. 첫 번째 경우에는 번역기에 원문이 이미 있고 두 번째 경우에는 누군가 그 주소에서 원문을 가져와야 한다.
 
