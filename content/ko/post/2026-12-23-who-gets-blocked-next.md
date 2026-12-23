@@ -54,53 +54,53 @@ translationKey: "2026-12-23-who-gets-blocked-next"
 
 가정용 프록시와도 차이가 있다. 메신저에 주소를 붙여 넣은 사람은 미리보기 봇이 언제 무엇을 가져갈지 일일이 정하지 않는다. 심지어 그 사람은 요청이 발생한 줄도 모를 수 있다.
 
-아래 일곱 가지는 **기능을 비교하기 위한 공개 사례**다. 이번 사건에서 일곱 종류가 모두 관측됐다는 뜻은 아니다. 화면은 각 서비스의 공개 문서와 사용 안내서에서 가져와 크기와 파일 형식만 조정했다.
+아래 일곱 가지는 **기능을 비교하기 위한 공개 사례**다. 이번 사건에서 일곱 종류가 모두 관측됐다는 뜻은 아니다. 각 그림은 본문에서 설명하는 기능을 확인할 수 있도록 직접 캡처했다.
 
 ### 1. 네트워크 측정 — 다른 지역에서도 열릴까?
 
-![Globalping의 HTTP 측정 지점 지도와 지점별 응답 결과](/images/post/who-gets-blocked-next/globalping.webp)
+![Globalping의 검사 종류, 대상, 측정 위치 입력란](/images/post/who-gets-blocked-next/globalping.webp)
 
-*그림 1. [Globalping 공식 블로그의 HTTP 측정 화면](https://blog.globalping.io/get-performance-metrics-website-or-app/)*
+*그림 1. [Globalping 측정 설정](https://globalping.io/) · 직접 캡처*
 
-Globalping이나 Check-Host에서 HTTP 상태를 확인하는 상황이다. 위 지도에서 점은 방문자의 위치일까? 측정을 수행한 장비의 위치다. 화면 앞에 앉아 있는 사람은 한 명이어도 여러 지점이 같은 페이지를 확인할 수 있다.
+그림에서 ‘Target’은 확인할 대상이고 ‘Location’은 측정을 수행할 곳이다. 지금 선택된 검사는 ping이다. [Globalping의 HTTP 측정 예시](https://blog.globalping.io/get-performance-metrics-website-or-app/)를 보면 결과 지도에 점이 찍히는데, 그 점은 측정을 의뢰한 사람의 위치일까? 실제로는 측정 장비의 위치다. 화면 앞에 앉아 있는 사람은 한 명이어도 여러 지점이 같은 페이지를 확인할 수 있다.
 
 여기서 부록 D의 ‘국내’라는 단어가 걸렸다. 서버와 직접 통신한 장비가 국내에 있다는 추정과, 검사를 시작한 사람이 국내에 있다는 추정 사이에는 큰 차이가 있다. 또 같은 측정 서비스라도 단순 ping 검사만으로는 웹 서버에 HTTP 접근 기록이 생기지 않는다.
 
 ### 2. 웹 표준 검사 — 똑같은 HTML을 검사해도
 
-![W3C 검사기의 URI 검사, 파일 업로드, 직접 입력 탭 중 파일 업로드가 선택된 화면](/images/post/who-gets-blocked-next/w3c-validator.webp)
+![Nu Html Checker에서 Check by 항목을 address로 선택한 URL 입력 화면](/images/post/who-gets-blocked-next/w3c-validator.webp)
 
-*그림 2. [In Easy Steps의 HTML 검사 안내서 1쪽](https://ineasysteps.com/wp-content/uploads/2020/04/How-to-validate-a-HTML-document.pdf#page=1)*
+*그림 2. [Nu Html Checker 공식 배포판](https://validator.github.io/validator/) · 로컬 실행 화면 직접 캡처*
 
-W3C Markup Validator 화면에서 제일 재미있는 부분은 위쪽의 탭 세 개다. 왼쪽은 주소를 알려 주고, 가운데는 파일을 올리고, 오른쪽은 소스를 직접 붙여 넣는다. 그림에서 선택한 건 가운데다.
+W3C Markup Validator나 Nu Html Checker를 쓸 때 관제 담당자가 눈여겨볼 부분은 입력 방식이다. 위 화면에서 ‘Check by’ 옆에 선택된 값은 ‘address’다. 같은 메뉴에서 파일을 올리거나 소스를 직접 입력하는 방식도 선택할 수 있다.
 
 주소를 넘기면 검사기가 원문을 가져와야 한다. 파일이나 소스를 건네면 원문은 이미 검사기 손에 있다. 같은 사람이 같은 HTML의 오류를 확인해도 원본 서버에 요청이 남을 수도, 남지 않을 수도 있다. ‘검사기를 썼다’는 말만으로는 어떤 일이 일어났는지 알기 어렵다.
 
 ### 3. SEO·속도 점검 — 보고서 한 장에 섞인 두 시간대
 
-![PageSpeed Insights의 실제 사용자 경험 지표와 성능 진단 점수](/images/post/who-gets-blocked-next/pagespeed-insights.webp)
+![PageSpeed Insights의 웹페이지 URL 입력란과 분석 버튼](/images/post/who-gets-blocked-next/pagespeed-insights.webp)
 
-*그림 3. [Chrome 개발자 문서의 PageSpeed Insights 보고서](https://developer.chrome.com/docs/crux/guides/pagespeed-insights)*
+*그림 3. [Google PageSpeed Insights](https://pagespeed.web.dev/) · 직접 캡처*
 
 PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적표가 나오길 기다려 본 적이 있을 것이다. 페이지를 실제로 로드하는 테스트에서는 HTML에 딸린 스크립트와 이미지 요청까지 한꺼번에 생길 수 있다.
 
-그런데 [PageSpeed Insights의 설명](https://developers.google.com/speed/docs/insights/v5/about)을 읽어 보면 위 보고서에는 두 시간대가 섞여 있다. 위쪽은 실제 사용자들이 그동안 겪은 성능을 집계한 값이고, 아래쪽은 Lighthouse가 시험 환경에서 페이지를 열어 진단한 결과다. 지금 내 로그와 대조할 때는 이 둘을 구분해야 한다.
+그런데 [PageSpeed Insights의 설명](https://developers.google.com/speed/docs/insights/v5/about)을 읽어 보면 주소 하나를 넣고 받은 보고서에 두 시간대가 섞일 수 있다. 실제 사용자 데이터는 그동안의 성능을 집계한 값이다. 반면 실험실 데이터는 Lighthouse가 시험 환경에서 페이지를 열어 진단한 결과다. 지금 내 로그와 대조할 때는 이 둘을 구분해야 한다.
 
 ### 4. 링크 미리보기 — 동료가 아직 메시지도 안 읽었는데
 
-![Slack 대화창에서 공유한 링크 아래에 미리보기 카드가 붙은 모습](/images/post/who-gets-blocked-next/slack-unfurl.webp)
+![Slack이 링크 미리보기에 필요한 정보를 가져오는 과정을 설명한 Slack Robots 문서](/images/post/who-gets-blocked-next/slack-unfurl.webp)
 
-*그림 4. [Slack 개발자 문서의 링크 미리보기 예시](https://docs.slack.dev/messaging/unfurling-links-in-messages/)*
+*그림 4. [Slack Robots의 링크 미리보기 설명](https://api.slack.com/robots) · 직접 캡처*
 
-카카오톡이나 Slack에서 주소 아래 붙는 작은 카드다. Slack 문서에 따르면 기본 미리보기는 Slack이 링크를 방문해 만든다. 연결된 앱이 직접 카드 내용을 제공하는 방식도 있다.
+카카오톡이나 Slack에서 주소 아래 붙는 작은 카드는 어떻게 만들어질까? 위 설명에 따르면 Slack의 미리보기 봇은 페이지에서 제목과 이미지 같은 정보를 찾는 데 필요한 부분만 가져오려고 한다. [Slack 개발자 문서](https://docs.slack.dev/messaging/unfurling-links-in-messages/)를 보면 이게 기본 동작이다. 연결된 앱이 직접 카드 내용을 제공하는 방식도 있다.
 
 상담원이 고객에게 안내 링크를 보냈다. 몇 초 뒤 서버에 조회 한 건이 찍혔다. 이걸 근거로 “고객님, 방금 열어 보셨잖아요”라고 말할 수 있을까? 내가 관제 화면에서 보는 ‘최초 조회 시각’과 고객이 기억하는 ‘처음 눌러 본 시각’은 둘 다 정확하면서 서로 다를 수 있다.
 
 ### 5. 스크린샷·아카이브 — 지금 저장하는 것과 나중에 보는 것
 
-![Wayback Machine 확장 프로그램 메뉴에서 Save Page Now를 표시한 화면](/images/post/who-gets-blocked-next/wayback.webp)
+![Wayback Machine의 Save Page Now 주소 입력란과 저장 버튼](/images/post/who-gets-blocked-next/wayback.webp)
 
-*그림 5. [Internet Archive 도움말의 페이지 저장 예시](https://help.archive.org/help/save-pages-in-the-wayback-machine/)*
+*그림 5. [Internet Archive의 Save Page Now](https://web.archive.org/save/) · 직접 캡처*
 
 웹 스크린샷 도구는 페이지를 열어 화면을 이미지로 남긴다. Internet Archive의 Wayback Machine은 나중에 다시 볼 수 있도록 페이지를 보관한다. 그림의 ‘Save Page Now’는 현재 페이지를 저장해 달라는 요청이다.
 
@@ -108,21 +108,21 @@ PageSpeed Insights나 GTmetrix를 써 봤다면 주소 하나를 넣고 성적�
 
 ### 6. 보안 검사 — 조사하던 사람이 로그에 흔적을 더한다
 
-![VirusTotal URL 보고서에서 검사 대상과 판정 수, 분석 시각을 표시한 예시](/images/post/who-gets-blocked-next/virustotal.webp)
+![VirusTotal URL 탭의 주소 검색 및 검사 입력란](/images/post/who-gets-blocked-next/virustotal.webp)
 
-*그림 6. [VirusTotal 공식 문서의 예시 보고서](https://docs.virustotal.com/docs/results-reports)*
+*그림 6. [VirusTotal URL 검사](https://www.virustotal.com/gui/home/url) · 직접 캡처*
 
-의심스러운 주소를 발견하면 나도 평판부터 확인하고 싶어진다. 이때 VirusTotal에서 과거 분석 결과를 읽는 일과 새 검사를 의뢰하는 일은 구분해 기록할 만하다. [urlscan.io의 설명](https://docs.urlscan.io/about)에 따르면 새 스캔에서는 자동화된 브라우저가 사이트를 방문하고 통신 내역과 화면을 기록한다.
+의심스러운 주소를 발견하면 나도 평판부터 확인하고 싶어진다. 그림의 입력란 아래에도 검색과 검사 두 가지가 적혀 있다. VirusTotal에서 [과거 분석 결과](https://docs.virustotal.com/docs/results-reports)를 읽는 일과 새 검사를 의뢰하는 일은 구분해 기록할 만하다. [urlscan.io의 설명](https://docs.urlscan.io/about)에 따르면 새 스캔에서는 자동화된 브라우저가 사이트를 방문하고 통신 내역과 화면을 기록한다.
 
 오전 10시에 이상 요청을 발견하고 10시 5분에 분석가가 검사를 의뢰했다면, 그 직후 들어온 요청을 보고 곧바로 ‘공격 재개’라고 적기 어렵다. 분석가가 남긴 검사 시각 한 줄이 사건의 해석을 바꿀 수 있다. 고객별 고유 주소나 인증 정보가 담긴 링크는 공개 검사 서비스에 제출하지 않는 편이 안전하다.
 
 ### 7. 웹사이트 번역·웹 프록시 — 번역할 문장을 보낼까, 주소를 보낼까?
 
-![Google 번역의 Websites 탭에 웹사이트 주소와 번역 언어가 지정된 화면](/images/post/who-gets-blocked-next/google-translate.webp)
+![Google 번역 도움말의 웹사이트 번역 절차와 지역별 지원 안내](/images/post/who-gets-blocked-next/google-translate.webp)
 
-*그림 7. [Coral Reef Rescue Portal에 공개된 웹사이트 번역 안내서 1쪽](https://coralreefrescueportal.com/wp-content/uploads/2025/08/How-to-Translate-Website-1.pdf#page=1)*
+*그림 7. [Google 번역 고객센터의 웹사이트 번역 안내](https://support.google.com/translate/answer/2534559?co=GENIE.Platform%3DDesktop&hl=en) · 직접 캡처*
 
-외국어 공지를 읽으려고 문단을 복사해 번역기에 붙여 넣었다. 이번에는 [웹사이트 번역](https://support.google.com/translate/answer/2534559?co=GENIE.Platform%3DDesktop&hl=en) 탭에 주소를 넣었다. 독자 입장에서는 둘 다 번역이다. 첫 번째 경우에는 번역기에 원문이 이미 있고 두 번째 경우에는 누군가 그 주소에서 원문을 가져와야 한다.
+외국어 공지를 읽으려고 문단을 복사해 번역기에 붙여 넣었다. 이번에는 그림 속 도움말처럼 웹사이트 번역에 주소를 넣었다고 하자. Google은 이 기능을 일부 지역에서만 지원한다고 안내한다. 독자 입장에서는 둘 다 번역이다. 첫 번째 경우에는 번역기에 원문이 이미 있고 두 번째 경우에는 누군가 그 주소에서 원문을 가져와야 한다.
 
 웹 프록시가 원문을 대신 받아 전달하는 구조라면 서버에 보이는 접속 상대는 그 프록시다. 반면 브라우저가 이미 받은 페이지를 기기 안에서 번역한다면 추가로 원문을 요청할 필요가 없다. 부록에서 웹 번역을 ‘다음에 생길 수 있는 경우’로만 남긴 이유다.
 
