@@ -28,8 +28,11 @@ jobs:
       - name: Build and verify both languages
         run: |
           set -eu
+          npm ci --ignore-scripts --no-audit --no-fund
+          export PATH="$PWD/node_modules/.bin:$PATH"
           hugo --gc --minify --cleanDestinationDir -d docs --environment production --buildFuture
           find docs -type f -name '*.html' -not -path 'docs/index.html' -exec sed -i 's/content="noindex"/content="index"/g' {} +
+          set -x
           for lang in en ko; do
             page="docs/$lang/post/2026-12-27-claude-multi-agent-security/index.html"
             test -s "$page"
