@@ -22,7 +22,7 @@ jobs:
           release=https://github.com/gohugoio/hugo/releases/download/v0.145.0
           file=hugo_extended_0.145.0_linux-amd64.tar.gz
           curl -fsSLO "$release/$file"
-          curl -fsSL "$release/hugo_0.145.0_checksums.txt" | grep " $file$" | sha256sum -c -
+          curl -fsSL "$release/hugo_0.145.0_checksums.txt" | grep -F "$file" | sha256sum -c -
           tar -xzf "$file" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build and verify both languages
