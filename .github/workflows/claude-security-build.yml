@@ -1,48 +1,18 @@
-name: Build bilingual security article
+name: Check publication file list
 on:
   push:
     branches: [build/claude-security-977bc82]
     paths: ['.github/workflows/claude-security-build.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  build:
+  manifest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-          fetch-depth: 2
-      - name: Install the existing site generator
-        shell: bash
+          fetch-depth: 6
+          persist-credentials: false
+      - name: List changed Hugo outputs and source IDs for review
         run: |
-          set -eu
-          cd "$RUNNER_TEMP"
-          release=https://github.com/gohugoio/hugo/releases/download/v0.145.0
-          file=hugo_extended_0.145.0_linux-amd64.tar.gz
-          curl -fsSLO "$release/$file"
-          curl -fsSL "$release/hugo_0.145.0_checksums.txt" | grep -F "$file" | sha256sum -c -
-          tar -xzf "$file" hugo
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Build and verify both languages
-        run: |
-          set -eu
-          npm ci --ignore-scripts --no-audit --no-fund
-          export PATH="$PWD/node_modules/.bin:$PATH"
-          hugo --gc --minify --cleanDestinationDir -d docs --environment production --buildFuture
-          find docs -type f -name '*.html' -not -path 'docs/index.html' -exec sed -i 's/content="noindex"/content="index"/g' {} +
-          set -x
-          for lang in en ko; do
-            page="docs/$lang/post/2026-12-27-claude-multi-agent-security/index.html"
-            test -s "$page"
-            grep -q "claude-security-agents-$lang.html" "$page"
-            grep -q "claude-security-agents-$lang.png" "$page"
-            test -s "docs/demos/claude-security-agents-$lang.html"
-            test -s "docs/images/claude-security-agents-$lang.png"
-            grep -q '2026-12-27-claude-multi-agent-security' "docs/$lang/sitemap.xml"
-          done
-          git add -A docs
-          git diff --cached --shortstat
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Build Hugo site for bilingual security article"
-          git push origin HEAD:refs/heads/build/claude-security-977bc82
+          git -c core.quotePath=false diff --raw --no-abbrev --diff-filter=AM 977bc82f60d64e708dac37357846eface17496b7 079b1be64d35114cfbd1eeb97d5891a19a171554 -- docs/en docs/ko docs/images/claude-security-agents-*.png docs/demos/claude-security-agents-*.html content/{ko,en}/post/2026-12-27-claude-multi-agent-security.md | awk '$3 != $4 {print "OBJECT", $4, $6}'
