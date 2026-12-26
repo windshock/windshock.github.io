@@ -2,7 +2,7 @@
 title: "I Gave Claude Some Security Work. Then I Needed an Org Chart."
 date: 2026-12-27
 author: "Hyeongkwan Lee"
-draft: true
+draft: false
 featured: false
 categories: ["Security Research", "Security Operations"]
 tags: ["Mind", "Claude", "Herdr", "Multi-Agent Systems", "Anomaly Detection", "SARIF", "STIX"]
