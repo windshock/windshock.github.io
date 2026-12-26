@@ -2,7 +2,7 @@
 title: "Claude에게 보안 업무를 맡겼더니, 조직도가 필요해졌다"
 date: 2026-12-27
 author: "이형관"
-draft: true
+draft: false
 featured: false
 categories: ["보안 연구", "보안 관제"]
 tags: ["Mind", "Claude", "Herdr", "멀티 에이전트", "이상행위 탐지", "SARIF", "STIX"]
