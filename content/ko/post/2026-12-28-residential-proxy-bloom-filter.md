@@ -2,7 +2,7 @@
 title: "527만 개의 IP를 6.3MB에 담았다. 그리고 Bloom Filter를 버렸다"
 date: 2026-12-28
 author: "이형관"
-draft: true
+draft: false
 featured: false
 categories: ["보안 연구", "네트워크 보안"]
 tags: ["Code", "Bloom Filter", "Residential Proxy", "anonymous-vps", "Layer3 Intel", "로그 분석"]
@@ -188,7 +188,7 @@ Bloom Filter의 비트는 고르게 뒤섞여 있어서 gzip이 줄일 만한 �
 
 이 두 값을 추가한 인덱스의 배포 크기는 12.33MB였다. 오탐률을 0.01%로 낮춘 Bloom Filter의 12.63MB보다도 작았다.
 
-그래서 [정확 인덱스](https://github.com/windshock/anonymous-vps/blob/3e42846/scripts/exact_index.py)를 기본 조회 방식으로 선택했다. 기존 사용자를 위해 Bloom 파일은 계속 제공한다. 아래 실습은 전환 일정과 관계없이 같은 결과를 얻도록 실험 당시 코드로 고정했다.
+그래서 [정확 인덱스](https://github.com/windshock/anonymous-vps/blob/3e42846/scripts/exact_index.py)를 다음 기본 조회 방식으로 선택했다. **2026년 12월 28일 현재 두 형식의 파일을 병행 배포하고 결과를 대조하고 있다. 기본 조회 방식 전환은 아직 진행 중이다.** 아래 실습은 전환 일정과 관계없이 같은 결과를 얻도록 실험 당시 코드로 고정했다.
 
 ## 같은 웹 로그를 두 번 읽어 보기
 
