@@ -184,11 +184,17 @@ Bloom Filter의 비트는 고르게 뒤섞여 있어서 gzip이 줄일 만한 �
 }
 ```
 
-이번 피드에서 96은 최근 30일 중 29일에 해당한다. 경과 일수 1은 **파일에 기록한 기준 시점으로부터 약 하루 전**이라는 뜻이다. 사흘 전에 받은 파일을 오늘 열어도 이 숫자만 보고 ‘어제’라고 읽으면 안 된다.
+이번 피드에서 96은 최근 30일 중 29일에 해당한다. 파일에는 기준 시점까지의 경과 일수를 저장한다. 현재 공개 조회 도구는 여기에 기준 시점부터 조회 시점까지 지난 일수도 더한다. 따라서 위 결과의 1은 조회 시점에서 약 하루 전이라는 뜻이다. 마지막으로 관측된 정확한 시각은 알 수 없다.
 
 이 두 값을 추가한 인덱스의 배포 크기는 12.33MB였다. 오탐률을 0.01%로 낮춘 Bloom Filter의 12.63MB보다도 작았다.
 
-그래서 [정확 인덱스](https://github.com/windshock/anonymous-vps/blob/3e42846/scripts/exact_index.py)를 다음 기본 조회 방식으로 선택했다. **2026년 12월 28일 현재 두 형식의 파일을 병행 배포하고 결과를 대조하고 있다. 기본 조회 방식 전환은 아직 진행 중이다.** 아래 실습은 전환 일정과 관계없이 같은 결과를 얻도록 실험 당시 코드로 고정했다.
+## 527만 개를 다시 대조했다
+
+**2026년 12월 28일, 운영 조회와 [공개 CLI](https://github.com/windshock/anonymous-vps/blob/main/scripts/proxy_check.py)의 기본 방식을 [정확 인덱스](https://github.com/windshock/anonymous-vps/blob/main/scripts/exact_index.py)로 바꿨다.** 기존 Bloom 파일은 `--bloom` 옵션으로 계속 읽을 수 있다.
+
+전환 전에 같은 스냅샷에서 독립적으로 추출한 기준 목록과 인덱스를 전수 대조했다. 5,270,115개 중 빠진 주소도, 잘못 추가된 주소도, 관측 비율이 다른 주소도 없었다. 이 검증은 해당 스냅샷을 정확하게 옮겼다는 뜻이다. 다음번에 공급자가 새 데이터를 내놓으면 새 파일이 자동으로 적용되는지도 확인할 예정이다.
+
+아래 첫 실습은 당시 오탐을 재현하기 위해 실험 버전을 쓴다. 실제 로그를 조회하는 두 번째 실습에서는 최신 CLI를 별도 파일로 내려받는다.
 
 ## 같은 웹 로그를 두 번 읽어 보기
 
@@ -268,19 +274,22 @@ awk 'FILENAME == ARGV[1] {if ($2=="MATCH") ip[$1]=1; next} ($1 in ip)' \
 
 ### 내 웹서버 로그로 확인하려면
 
-위의 작은 실험용 파일 대신 공개 스냅샷과 실제 로그를 쓰는 방법이다. 여기서는 앞에서 내려받은 Bloom 버전의 조회 도구를 그대로 쓴다. [최신 조회 도구 사용법](https://github.com/windshock/anonymous-vps/tree/main/services/resi-proxy#offline-ip-lookup)은 저장소에서 확인할 수 있다.
+첫 필드가 클라이언트 IPv4 주소인 접속 로그를 사용한다. Python 3.10 이상이면 추가 패키지 없이 조회할 수 있다. 아래 예시는 `access.log`가 있는 디렉터리에서 실행한다.
 
 ```bash
-python3 proxy_check.py --update
-python3 proxy_check.py --info
+set -e
+curl -fsSL https://raw.githubusercontent.com/windshock/anonymous-vps/main/scripts/proxy_check.py -o proxy_check_exact.py
+python3 proxy_check_exact.py --update
+python3 proxy_check_exact.py --info
+python3 proxy_check_exact.py 192.0.2.1 --json
 awk '$1 ~ /^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$/ {print $1}' access.log |
   LC_ALL=C sort -u > visitors.txt
-python3 proxy_check.py --file visitors.txt > visitors.tsv
-awk 'FILENAME == ARGV[1] {if ($2=="MAYBE") ip[$1]=1; next} ($1 in ip)' \
+python3 proxy_check_exact.py --file visitors.txt > visitors.tsv
+awk 'FILENAME == ARGV[1] {if ($2=="MATCH") ip[$1]=1; next} ($1 in ip)' \
   visitors.tsv access.log > review.log
 ```
 
-`--update`만 공개 미러에 접속한다. 조회 대상 IP는 로컬에 남는다. 조회 명령이 오류로 끝났다면 빈 결과를 ‘후보 없음’으로 해석하기 전에 오류부터 확인한다. 오래된 로그를 조사할 때는 필터의 관측 기간도 함께 확인한다. 오늘 받은 파일로 지난달 어느 날의 접속 경로를 확정할 수는 없다.
+`--update`만 공개 미러에 접속한다. 조회 대상 IP는 로컬에 남는다. 조회 명령이 오류로 끝났다면 빈 결과를 ‘후보 없음’으로 해석하기 전에 오류부터 확인한다. 오래된 로그를 조사할 때는 인덱스의 관측 기간도 함께 확인한다. 오늘 받은 파일로 지난달 어느 날의 접속 경로를 확정할 수는 없다.
 
 ## 다시 그린다면
 

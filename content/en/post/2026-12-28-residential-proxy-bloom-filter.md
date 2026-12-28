@@ -184,11 +184,17 @@ Here's an illustrative result.
 }
 ```
 
-In this snapshot, 96 corresponds to 29 out of 30 days. The 1 means roughly one day before the reference time in the file. If I downloaded the file three days ago, I can't read that as “yesterday.”
+In this snapshot, 96 corresponds to 29 days out of 30. The file stores the age of the last sighting at the snapshot reference time. The current CLI adds the whole days that have elapsed since then. In the example, 1 means roughly a day before the lookup. The exact timestamp is unavailable.
 
 With both fields, the download came to 12.33 MB. Even the Bloom filter targeting 0.01% took 12.63 MB.
 
-I chose the [exact index](https://github.com/windshock/anonymous-vps/blob/3e42846/scripts/exact_index.py) for the next default lookup. **As of December 28, 2026, we publish both formats and compare their results side by side. The switch is still in progress.** The walkthrough below pins the original experiment so you can reproduce it independently of the rollout.
+## Checking all 5.27 million addresses
+
+**On December 28, 2026, we switched production lookups and the [public CLI](https://github.com/windshock/anonymous-vps/blob/main/scripts/proxy_check.py) to the [exact index](https://github.com/windshock/anonymous-vps/blob/main/scripts/exact_index.py) by default.** The CLI still reads existing Bloom files with `--bloom`.
+
+Before switching, I compared the index with a reference list extracted independently from the same snapshot. Across 5,270,115 addresses, I found zero missing entries, zero extra entries and zero discrepancies in observation percentages. That verifies the conversion of this snapshot. The next check is whether the new file loads automatically when the provider refreshes the feed.
+
+The first exercise pins the experimental version to reproduce the false positive. The second downloads the current CLI under a separate filename for use with your own logs.
 
 ## Run the same web log through both lookups
 
@@ -268,15 +274,18 @@ The exact index established that I had put this IP on a list. Those two log line
 
 ### Try it on your own access log
 
-To try a public snapshot, use the pinned Bloom reader from the example. See the [current lookup instructions](https://github.com/windshock/anonymous-vps/tree/main/services/resi-proxy#offline-ip-lookup) for the latest version.
+Run these commands in the directory containing `access.log`, with the client IPv4 address in the first field. The current CLI runs on Python 3.10 or later with no additional packages.
 
 ```bash
-python3 proxy_check.py --update
-python3 proxy_check.py --info
+set -e
+curl -fsSL https://raw.githubusercontent.com/windshock/anonymous-vps/main/scripts/proxy_check.py -o proxy_check_exact.py
+python3 proxy_check_exact.py --update
+python3 proxy_check_exact.py --info
+python3 proxy_check_exact.py 192.0.2.1 --json
 awk '$1 ~ /^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$/ {print $1}' access.log |
   LC_ALL=C sort -u > visitors.txt
-python3 proxy_check.py --file visitors.txt > visitors.tsv
-awk 'FILENAME == ARGV[1] {if ($2=="MAYBE") ip[$1]=1; next} ($1 in ip)' \
+python3 proxy_check_exact.py --file visitors.txt > visitors.tsv
+awk 'FILENAME == ARGV[1] {if ($2=="MATCH") ip[$1]=1; next} ($1 in ip)' \
   visitors.tsv access.log > review.log
 ```
 
