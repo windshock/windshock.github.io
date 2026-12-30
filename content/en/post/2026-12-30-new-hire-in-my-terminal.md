@@ -211,6 +211,14 @@ ML-X already has incident and campaign documents. The ledger's `ref` can point t
 
 I'd put off deciding where to keep the reports. Meanwhile I'd spent the day working out what we needed to keep to verify one sentence in one of them.
 
+So tomorrow morning, when I ask the next new hire, “Are they back?”, how much could Claude actually tell me?
+
+I made a 22-day replay of a fictional investigation. **Try changing the shared proxy finding on D21, then jump to D22.** The new hire has never seen a word of yesterday’s conversation. Can it explain why we hesitated to block that IP?
+
+{{< mlx-replay >}}
+
+The “In ML-X · Example” tab shows the rules ML-X uses today, with identifying details changed. Revisiting an old decision and having a fresh session retrace the evidence is what I’d like to try next.
+
 ## When did we agree to that?
 
 I went looking for teams that had run into something similar. [Webflow's data team](https://webflow.com/blog/building-an-ai-native-data-and-insights-operating-system) knew from experience which tables were current and how to match customer IDs across systems. Once agents started doing analysis, the differences in how people handled those details mattered more. The team standardized definitions for seven core entities, including customers.
